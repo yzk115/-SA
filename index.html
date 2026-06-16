@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>昭和学院中学校・高等学校 サイエンスアカデミーコース</title>
+  <!-- Tailwind CSS (レスポンシブな基本レイアウト用) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (スタイリッシュなゴシック体とモダンな欧文サンセリフ) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- 外部CSSの読み込み (CodePenプレビュー用。CodePen側でリンクされるため、貼り付け時はこの行はそのままで問題ありません) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased">
+
+  <!-- ナビゲーションヘッダー -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-500" id="mainHeader">
+    <div class="max-w-7xl mx-auto px-8 h-24 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <!-- 知的な幾何学シンボルマーク -->
+        <div class="w-9 h-9 border border-slate-300 flex items-center justify-center text-slate-800 font-sans font-semibold text-base tracking-tighter bg-white shadow-sm transition-transform duration-500 hover:rotate-180">
+          S
+        </div>
+        <div class="border-l border-slate-200 pl-4 py-1">
+          <span class="text-[9px] text-slate-400 block tracking-widest font-bold">SHOWA GAKUIN</span>
+          <span class="text-xs font-bold tracking-widest text-slate-800">サイエンスアカデミーコース</span>
+        </div>
+      </div>
+      
+      <!-- デスクトップナビ -->
+      <nav class="hidden md:flex items-center gap-10">
+        <a href="#about" class="nav-link text-[11px] font-semibold tracking-widest text-slate-400 hover:text-slate-900 transition-colors uppercase">コンセプト</a>
+        <a href="#fields" class="nav-link text-[11px] font-semibold tracking-widest text-slate-400 hover:text-slate-900 transition-colors uppercase">対象とする学問</a>
+        <a href="#curriculum" class="nav-link text-[11px] font-semibold tracking-widest text-slate-400 hover:text-slate-900 transition-colors uppercase">カリキュラム</a>
+        <a href="#features" class="nav-link text-[11px] font-semibold tracking-widest text-slate-400 hover:text-slate-900 transition-colors uppercase">特色・設備</a>
+        <a href="#voice" class="nav-link text-[11px] font-semibold tracking-widest text-slate-400 hover:text-slate-900 transition-colors uppercase">生徒の声</a>
+        <a href="#contact" class="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-bold tracking-widest transition-all shadow-sm">お問い合わせ</a>
+      </nav>
+
+      <!-- モバイルメニューボタン -->
+      <button class="md:hidden text-slate-800 focus:outline-none" id="menuBtn">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- モバイル用ドロワーメニュー -->
+    <div class="hidden md:hidden fixed top-24 left-0 w-full bg-white border-b border-slate-150 shadow-md" id="mobileMenu">
+      <div class="px-8 py-10 flex flex-col gap-6">
+        <a href="#about" class="text-xs font-semibold tracking-widest text-slate-700 uppercase" onclick="toggleMenu()">コンセプト</a>
+        <a href="#fields" class="text-xs font-semibold tracking-widest text-slate-700 uppercase" onclick="toggleMenu()">対象とする学問</a>
+        <a href="#curriculum" class="text-xs font-semibold tracking-widest text-slate-700 uppercase" onclick="toggleMenu()">カリキュラム</a>
+        <a href="#features" class="text-xs font-semibold tracking-widest text-slate-700 uppercase" onclick="toggleMenu()">特色・設備</a>
+        <a href="#voice" class="text-xs font-semibold tracking-widest text-slate-700 uppercase" onclick="toggleMenu()">生徒の声</a>
+        <a href="#contact" class="w-full text-center py-4 bg-slate-900 text-white font-bold text-xs tracking-widest" onclick="toggleMenu()">お問い合わせ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <section class="relative min-h-screen pt-24 flex items-center overflow-hidden hero-gradient">
+    <!-- 高級感ある超薄型グリッド背景 -->
+    <div class="absolute inset-0 grid-bg opacity-100"></div>
+    
+    <!-- 藍色ブラックに映える、ごく淡いプラチナゴールド光 -->
+    <div class="absolute top-1/4 right-1/4 w-[600px] h-[600px] bg-amber-50/30 rounded-full filter blur-[150px] opacity-70"></div>
+    <div class="absolute bottom-1/4 left-1/4 w-[400px] h-[400px] bg-slate-100/50 rounded-full filter blur-[120px] opacity-60"></div>
+
+    <div class="relative max-w-7xl mx-auto px-8 py-20 z-10 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center w-full">
+      <div class="lg:col-span-7 space-y-10">
+        <div class="inline-flex items-center gap-3 px-4 py-2 bg-white/85 border border-slate-200 shadow-sm">
+          <span class="w-1.5 h-1.5 bg-accent-gold rounded-full animate-pulse"></span>
+          <span class="text-[9px] font-bold tracking-widest text-slate-500 uppercase">Science Academy Course</span>
+        </div>
+        
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-light leading-tight tracking-widest text-slate-900">
+          科学する心で、<br>
+          <span class="font-normal text-gradient">未知の未来</span>を拓く。
+        </h1>
+        
+        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed max-w-lg font-light tracking-wide">
+          昭和学院のサイエンスアカデミー（SA）コースは、最先端の実験設備と独自の探究カリキュラムで、論理的思考力、創造力、そして世界に通じる課題解決能力を育む精鋭コースです。
+        </p>
+        
+        <div class="flex flex-wrap gap-5 pt-4">
+          <a href="#about" class="px-10 py-5 bg-slate-900 hover:bg-slate-800 text-white rounded-none font-bold text-[10px] tracking-widest transition-all flex items-center gap-3 shadow-md">
+            コースの特長を知る <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-accent-gold"></i>
+          </a>
+          <a href="#contact" class="px-10 py-5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 rounded-none font-bold text-[10px] tracking-widest transition-all shadow-sm">
+            資料請求・見学
+          </a>
+        </div>
+      </div>
+      
+      <!-- 右側：額縁入りグラフィック -->
+      <div class="lg:col-span-5 relative flex justify-center">
+        <div class="relative w-80 h-80 sm:w-96 sm:h-96 bg-white border border-slate-200/80 p-10 shadow-lg flex flex-col justify-between hover-glow">
+          <!-- 四隅のL字装飾ライン -->
+          <div class="absolute top-2 left-2 w-4 h-4 border-t border-l border-slate-300"></div>
+          <div class="absolute top-2 right-2 w-4 h-4 border-t border-r border-slate-300"></div>
+          <div class="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-slate-300"></div>
+          <div class="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-slate-300"></div>
+
+          <div class="absolute top-4 left-6 flex gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-200"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-200"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-200"></span>
+          </div>
+          
+          <div class="space-y-5 my-auto">
+            <div class="inline-flex p-3 rounded-none bg-slate-50 border border-slate-200/85 text-slate-800 mb-2">
+              <i data-lucide="cpu" class="w-6 h-6 text-slate-700"></i>
+            </div>
+            <h3 class="font-bold text-xs tracking-widest text-slate-800 uppercase">AI & Data Science</h3>
+            <p class="text-xs text-slate-400 leading-relaxed font-light tracking-wide">
+              これからの科学者に必須となるデータ解析とAIリテラシーを、中高段階から徹底指導。
+            </p>
+          </div>
+
+          <div class="pt-5 border-t border-slate-100 flex justify-around text-[9px] tracking-widest text-slate-400">
+            <div>
+              <div class="text-slate-800 font-bold text-xs">30+</div>
+              <div>ANNUAL PROJECTS</div>
+            </div>
+            <div class="border-l border-slate-150 pl-6">
+              <div class="text-slate-800 font-bold text-xs">100%</div>
+              <div>PARTNERSHIP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- コンセプトセクション -->
+  <section id="about" class="py-32 max-w-7xl mx-auto px-8 relative">
+    <div class="absolute inset-0 grid-bg opacity-30 pointer-events-none"></div>
+    <div class="relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-24 reveal">
+        <span class="text-[9px] font-bold tracking-widest text-slate-400 uppercase block mb-4">Concept</span>
+        <h2 class="text-3xl sm:text-4xl font-light tracking-widest text-slate-850">
+          ただの「お勉強」ではない、<br class="hidden sm:inline"><span class="font-normal text-slate-900 border-b border-accent-gold/40 pb-2">本質的な科学探究。</span>
+        </h2>
+        <p class="mt-6 text-xs sm:text-sm text-slate-400 font-light tracking-wider leading-relaxed">
+          暗記型の学習から脱却し、自ら問いを立て、仮説を検証し、科学の力で社会に貢献する力を育みます。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+        <!-- カード 1 -->
+        <div class="rounded-none p-10 feature-card reveal">
+          <div class="w-10 h-10 border border-slate-200 bg-slate-50 text-slate-700 flex items-center justify-center mb-8">
+            <i data-lucide="lightbulb" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-xs font-bold text-slate-800 mb-4 tracking-widest uppercase">問いをデザインする力</h3>
+          <p class="text-xs text-slate-500 leading-relaxed font-light tracking-wide">
+            誰かに与えられた課題を解くだけでなく、社会や身の回りの事象から「まだ誰も解いていない問い」を自ら見つけ出すアプローチを学びます。
+          </p>
+        </div>
+
+        <!-- カード 2 -->
+        <div class="rounded-none p-10 feature-card reveal" style="transition-delay: 100ms;">
+          <div class="w-10 h-10 border border-slate-200 bg-slate-50 text-slate-700 flex items-center justify-center mb-8">
+            <i data-lucide="flask-conical" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-xs font-bold text-slate-800 mb-4 tracking-widest uppercase">徹底的な実験・検証</h3>
+          <p class="text-xs text-slate-500 leading-relaxed font-light tracking-wide">
+            大学や先進研究所と同等の設備を備えたラボラトリーにて、科学的な手法に基づいた妥協のないデータ収集と検証スキルを習得。
+          </p>
+        </div>
+
+        <!-- カード 3 -->
+        <div class="rounded-none p-10 feature-card reveal" style="transition-delay: 200ms;">
+          <div class="w-10 h-10 border border-slate-200 bg-slate-50 text-slate-700 flex items-center justify-center mb-8">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-xs font-bold text-slate-800 mb-4 tracking-widest uppercase">グローバル発信力</h3>
+          <p class="text-xs text-slate-500 leading-relaxed font-light tracking-wide">
+            成果をただまとめるだけでなく、英語での論文執筆や国際大会・研究発表会でのプレゼンテーションを通じて、世界にアウトプットします。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 学問分野セクション（3×3の対称的な美しいグリッド構成） -->
+  <section id="fields" class="py-32 bg-slate-50 border-t border-slate-200/80 relative overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-30 pointer-events-none"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-24 reveal">
+        <span class="text-[9px] font-bold tracking-widest text-slate-400 uppercase block mb-4">Academic Fields</span>
+        <h2 class="text-3xl sm:text-4xl font-light tracking-widest text-slate-850">
+          探究する、<span class="font-normal text-slate-900 border-b border-accent-gold/40 pb-2">8つの学問領域。</span>
+        </h2>
+        <p class="mt-6 text-xs sm:text-sm text-slate-400 font-light tracking-wider leading-relaxed">
+          従来の教科の枠を超え、現代社会の課題と直結する高度な学問領域をシームレスに横断・探究します。
+        </p>
+      </div>
+
+      <!-- grid-cols-1（スマホ） / md:grid-cols-3（タブレット・PCなどの画面幅で確実に3カラム 3×3に整列） -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- 分野1-->
+        <div class="bg-white border border-slate-200/80 p-8 hover-glow transition-all duration-500 relative flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="text-xs font-bold font-mono tracking-widest text-accent-gold">01</div>
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-slate-800">音響工学</h3>
+              <p class="text-[10px] text-slate-400 tracking-wider">acoustic engineering</p>
+            </div>
+            <p class="text-xs text-slate-500 font-light leading-relaxed">
+              音響現象を科学的・工学的に探求し生活や技術の向上に応用する学問。
+            </p>
+          </div>
+          <div class="pt-6 text-[10px] text-slate-400 font-mono flex items-center gap-1.5 mt-6 border-t border-slate-100">
+            <i data-lucide="binary" class="w-3.5 h-3.5 text-accent-gold"></i> 音響物理/電気音響/心理音響
+          </div>
+        </div>
+
+        <!-- 分野2-->
+        <div class="bg-white border border-slate-200/80 p-8 hover-glow transition-all duration-500 relative flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="text-xs font-bold font-mono tracking-widest text-accent-gold">02</div>
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-slate-800">細胞生物学</h3>
+              <p class="text-[10px] text-slate-400 tracking-wider">cell biology</p>
+            </div>
+            <p class="text-xs text-slate-500 font-light leading-relaxed">
+              すべての生物の基本単位である「細胞」の構造、機能、生命現象を分子レベルで解明する学問。
+            </p>
+          </div>
+          <div class="pt-6 text-[10px] text-slate-400 font-mono flex items-center gap-1.5 mt-6 border-t border-slate-100">
+            <i data-lucide="dna" class="w-3.5 h-3.5 text-accent-gold"></i> 細胞行動/細胞生理/細胞分子生物
+          </div>
+        </div>
+
+        <!-- 分野3-->
+        <div class="bg-white border border-slate-200/80 p-8 hover-glow transition-all duration-500 relative flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="text-xs font-bold font-mono tracking-widest text-accent-gold">03</div>
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-slate-800">食品化学</h3>
+              <p class="text-[10px] text-slate-400 tracking-wider">food chemistry</p>
+            </div>
+            <p class="text-xs text-slate-500 font-light leading-relaxed">
+              食品を構成する成分の構造や性質を分子レベルで解明し、加工、栄養、安全性に応用する学問。
+            </p>
+          </div>
+          <div class="pt-6 text-[10px] text-slate-400 font-mono flex items-center gap-1.5 mt-6 border-t border-slate-100">
+                <i data-lucide="atom" class="w-3.5 h-3.5 text-accent-gold"></i> 食品成分化学/食品物性/食品変化化学
+          </div>
+        </div>
+
+        <!-- 分野4-->
+        <div class="bg-white border border-slate-200/80 p-8 hover-glow transition-all duration-500 relative flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="text-xs font-bold font-mono tracking-widest text-accent-gold">04</div>
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-slate-800">生命環境学</h3>
+              <p class="text-[10px] text-slate-400 tracking-wider">Life environment science</p>
+            </div>
+            <p class="text-xs text-slate-500 font-light leading-relaxed">
+              「生命現象の解明」と「地球環境の保全」を融合させ、現代社会が直面する食糧・健康・環境問題の解決を目指す学問。
+            </p>
+          </div>
+          <div class="pt-6 text-[10px] text-slate-400 font-mono flex items-center gap-1.5 mt-6 border-t border-slate-100">
+            <i data-lucide="telescope" class="w-3.5 h-3.5 text-accent-gold"></i> 環境生態/環境化学/環境マネジメント
+          </div>
+        </div>
+
+        <!-- 分野5-->
+        <div class="bg-white border border-slate-200/80 p-8 hover-glow transition-all duration-500 relative flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="text-xs font-bold font-mono tracking-widest text-accent-gold">05</div>
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-slate-800">発生学</h3>
+              <p class="text-[10px] text-slate-400 tracking-wider">embryology</p>
+            </div>
+            <p class="text-xs text-slate-500 font-light leading-relaxed">
+              たった1個の受精卵から多細胞生物の複雑な個体が作られるプロセスを研究する学問。
+            </p>
+          </div>
+          <div class="pt-6 text-[10px] text-slate-400 font-mono flex items-center gap-1.5 mt-6 border-t border-slate-100">
+            <i data-lucide="leaf" class="w-3.5 h-3.5 text-accent-gold"></i> 形態形成/実験発生/発生遺伝
+          </div>
+        </div>
+
+        <!-- 分野6-->
+        <div class="bg-white border border-slate-200/80 p-8 hover-glow transition-all duration-500 relative flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="text-xs font-bold font-mono tracking-widest text-accent-gold">06</div>
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-slate-800">風力発電学</h3>
+              <p class="text-[10px] text-slate-400 tracking-wider">Wind power generation science</p>
+            </div>
+            <p class="text-xs text-slate-500 font-light leading-relaxed">
+              自然の風力エネルギーを電力に変換するシステムについて、工学、気象学、社会科学など多角的な視点から研究・体系化する学問。
+            </p>
+          </div>
+          <div class="pt-6 text-[10px] text-slate-400 font-mono flex items-center gap-1.5 mt-6 border-t border-slate-100">
+            <i data-lucide="cpu" class="w-3.5 h-3.5 text-accent-gold"></i> 空気力学/構造工学/材料工学
+          </div>
+        </div>
+
+        <!-- 分野7-->
+        <div class="bg-white border border-slate-200/80 p-8 hover-glow transition-all duration-500 relative flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="text-xs font-bold font-mono tracking-widest text-accent-gold">07</div>
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-slate-800">理論物理学</h3>
+              <p class="text-[10px] text-slate-400 tracking-wider">theoretical physics</p>
+            </div>
+            <p class="text-xs text-slate-500 font-light leading-relaxed">
+              自然界の基本法則を数学的なモデルや理論として構築し、物理現象の背後にある原理を説明・予測する物理学の学問。
+            </p>
+          </div>
+          <div class="pt-6 text-[10px] text-slate-400 font-mono flex items-center gap-1.5 mt-6 border-t border-slate-100">
+            <i data-lucide="sigma" class="w-3.5 h-3.5 text-accent-gold"></i> 素粒子論/物性理論/天文学
+          </div>
+        </div>
+
+
+  <!-- カリキュラムセクション -->
+  <section id="curriculum" class="py-28 bg-slate-50 border-y border-slate-200/80 relative overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-20"></div>
+    
+    <div class="max-w-7xl mx-auto px-8 relative z-10">
+      <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 mb-20 reveal">
+        <div>
+          <span class="text-[9px] font-bold tracking-widest text-slate-400 uppercase block mb-4">Curriculum</span>
+          <h2 class="text-3xl sm:text-4xl font-light text-slate-800 tracking-widest">学びのロードマップ</h2>
+        </div>
+        <!-- 上質なミニマルタブコントロール -->
+        <div class="flex p-1 bg-slate-200/60 border border-slate-300/40">
+          <button class="tab-btn active px-8 py-2.5 text-xs font-bold tracking-widest transition-all" data-tab="junior">中学校</button>
+          <button class="tab-btn px-8 py-2.5 text-xs font-bold tracking-widest transition-all text-slate-400" data-tab="senior">高等学校</button>
+        </div>
+      </div>
+
+      <!-- 中学のカリキュラム -->
+      <div id="tab-junior" class="tab-content grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="bg-white border border-slate-200 p-10 shadow-sm relative">
+          <div class="absolute top-0 left-0 w-full h-[2px] bg-accent-gold/40"></div>
+          <div class="text-slate-400 font-mono text-xs font-bold mb-4">1st Year / 中1</div>
+          <h4 class="text-sm font-bold text-slate-800 mb-3">科学の基礎＆探究入門</h4>
+          <p class="text-slate-500 text-xs leading-relaxed mb-8 font-light tracking-wide">
+            仮説の立て方、データ収集、安全な実験方法など「科学探究の基本作法」を身につけます。
+          </p>
+          <ul class="space-y-3 text-xs text-slate-400 border-t border-slate-100 pt-6">
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> フィールドワーク実習</li>
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> サイエンス・リテラシー講義</li>
+          </ul>
+        </div>
+
+        <div class="bg-white border border-slate-200 p-10 shadow-sm relative">
+          <div class="absolute top-0 left-0 w-full h-[2px] bg-accent-gold/40"></div>
+          <div class="text-slate-400 font-mono text-xs font-bold mb-4">2nd Year / 中2</div>
+          <h4 class="text-sm font-bold text-slate-800 mb-3">データサイエンス of 導入</h4>
+          <p class="text-slate-500 text-xs leading-relaxed mb-8 font-light tracking-wide">
+            プログラミングを用いたデータ可視化や統計分析を実践的に学び、根拠のある分析力を育成。
+          </p>
+          <ul class="space-y-3 text-xs text-slate-400 border-t border-slate-100 pt-6">
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> Python基礎プログラミング</li>
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> 統計モデリング実践</li>
+          </ul>
+        </div>
+
+        <div class="bg-white border border-slate-200 p-10 shadow-sm relative">
+          <div class="absolute top-0 left-0 w-full h-[2px] bg-accent-gold/40"></div>
+          <div class="text-slate-400 font-mono text-xs font-bold mb-4">3rd Year / 中3</div>
+          <h4 class="text-sm font-bold text-slate-800 mb-3">卒業研究＆論文作成</h4>
+          <p class="text-slate-500 text-xs leading-relaxed mb-8 font-light tracking-wide">
+            3年間の集大成として個人での探究テーマを設定。論文執筆と研究ポスター作成を行います。
+          </p>
+          <ul class="space-y-3 text-xs text-slate-400 border-t border-slate-100 pt-6">
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> 卒業研究発表会でのプレゼン</li>
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> 査読付きポスターセッション</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 高校のカリキュラム -->
+      <div id="tab-senior" class="tab-content hidden grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="bg-white border border-slate-200 p-10 shadow-sm relative">
+          <div class="absolute top-0 left-0 w-full h-[2px] bg-accent-gold/40"></div>
+          <div class="text-slate-400 font-mono text-xs font-bold mb-4">4th Year / 高1</div>
+          <h4 class="text-sm font-bold text-slate-800 mb-3">最先端科学＆英語論文講読</h4>
+          <p class="text-slate-500 text-xs leading-relaxed mb-8 font-light tracking-wide">
+            英語の原著論文の読み解きに挑戦。大学レベルの講義を聴講し、世界の先端学術に触れます。
+          </p>
+          <ul class="space-y-3 text-xs text-slate-400 border-t border-slate-100 pt-6">
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> 英語サイエンスリーディング</li>
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> 大学提携特別ゼミ</li>
+          </ul>
+        </div>
+
+        <div class="bg-white border border-slate-200 p-10 shadow-sm relative">
+          <div class="absolute top-0 left-0 w-full h-[2px] bg-accent-gold/40"></div>
+          <div class="text-slate-400 font-mono text-xs font-bold mb-4">5th Year / 高2</div>
+          <h4 class="text-sm font-bold text-slate-800 mb-3">課題研究＆コンテスト挑戦</h4>
+          <p class="text-slate-500 text-xs leading-relaxed mb-8 font-light tracking-wide">
+            独自の仮説検証に基づき本格的な研究を実行。国内外の科学オリンピックや学会発表を目指します。
+          </p>
+          <ul class="space-y-3 text-xs text-slate-400 border-t border-slate-100 pt-6">
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> 日本学生科学賞などの外部コンテスト</li>
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> 産学協同プロジェクト</li>
+          </ul>
+        </div>
+
+        <div class="bg-white border border-slate-200 p-10 shadow-sm relative">
+          <div class="absolute top-0 left-0 w-full h-[2px] bg-accent-gold/40"></div>
+          <div class="text-slate-400 font-mono text-xs font-bold mb-4">6th Year / 高3</div>
+          <h4 class="text-sm font-bold text-slate-800 mb-3">進路開拓＆大学接続</h4>
+          <p class="text-slate-500 text-xs leading-relaxed mb-8 font-light tracking-wide">
+            総合型選抜、学校推薦型選抜なども見据え、これまでのポートフォリオを武器に難関大学への合格を目指します。
+          </p>
+          <ul class="space-y-3 text-xs text-slate-400 border-t border-slate-100 pt-6">
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> 総合型選抜用の研究計画指導</li>
+            <li class="flex items-center gap-3 text-slate-600"><i data-lucide="check" class="w-3.5 h-3.5 text-slate-800"></i> 学術アピール支援</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 特色・設備セクション -->
+  <section id="features" class="py-32 bg-white relative">
+    <div class="absolute inset-0 grid-bg opacity-40 pointer-events-none"></div>
+    <div class="max-w-5xl mx-auto px-8 relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-24 reveal">
+        <span class="text-[9px] font-bold tracking-widest text-slate-500 uppercase block mb-4">Features & Facilities</span>
+        <h2 class="text-3xl sm:text-4xl font-light text-slate-850 tracking-widest">
+          学びを加速する<span class="font-normal text-slate-900 border-b border-accent-gold/40 pb-2">最高の学習環境</span>
+        </h2>
+        <p class="mt-6 text-xs text-slate-500 font-light tracking-wide">
+          昭和学院ならではのプロフェッショナルな講師陣と、最先端の施設があなたの可能性を広げます。
+        </p>
+      </div>
+
+      <!-- テキストコンテンツをさらに美しく1カラムに最適化 -->
+      <div class="max-w-3xl mx-auto space-y-12 reveal">
+        <div class="border-l-2 border-accent-gold pl-8 py-2">
+          <h3 class="text-base font-bold text-slate-800 tracking-widest uppercase">1. 理化学の本格ラボ「サイエンススタジオ」</h3>
+          <p class="mt-3 text-xs sm:text-sm text-slate-500 leading-relaxed font-light tracking-wide">
+            3Dプリンター、レーザーカッター、高性能顕微鏡などのプロ用設備を常設。いつでも自由にアイデアを形にできる、まるで大学の先端研究室のようなオープンラボスペースです。
+          </p>
+        </div>
+        
+        <div class="border-l-2 border-slate-400 pl-8 py-2">
+          <h3 class="text-base font-bold text-slate-800 tracking-widest uppercase">2. 第一線の研究者・大学教員の直接指導</h3>
+          <p class="mt-3 text-xs sm:text-sm text-slate-500 leading-relaxed font-light tracking-wide">
+            外部の有名国公立大学、私立理工系大学の教授や先端企業から専門家を招聘。定期的な特別講義や、直接メンターとして生徒個人の研究をサポートしてくれる手厚い指導体制を整えています。
+          </p>
+        </div>
+
+        <div class="border-l-2 border-slate-200 pl-8 py-2">
+          <h3 class="text-base font-bold text-slate-800 tracking-widest uppercase">3. テクノロジーを日常的に駆使するインフラ</h3>
+          <p class="mt-3 text-xs sm:text-sm text-slate-500 leading-relaxed font-light tracking-wide">
+            一人1台の高性能デバイスはもちろん、研究で使用する高度な数理シミュレータや高度な統計分析ソフトウェア（R、Python、ExcelVBAなど）のライセンス、サーバー環境も完備しています。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 生徒の声セクション -->
+  <section id="voice" class="py-24 bg-slate-50 border-t border-slate-200/50">
+    <div class="max-w-7xl mx-auto px-8">
+      <div class="text-center max-w-3xl mx-auto mb-20 reveal">
+        <span class="text-[9px] font-bold tracking-widest text-slate-500 uppercase block mb-4">Student Voice</span>
+        <h2 class="text-3xl sm:text-4xl font-light text-slate-800 tracking-widest">
+          未来を語る、<span class="font-normal text-slate-900 border-b border-accent-gold/40 pb-2">在校生のリアル。</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <!-- 生徒1 -->
+        <div class="bg-white border border-slate-200 p-10 rounded-none shadow-sm reveal relative">
+          <div class="absolute top-0 right-0 p-4 text-[10px] text-slate-300 font-bold font-mono">SA.01</div>
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-10 h-10 bg-slate-900 flex items-center justify-center text-white font-serif text-sm">
+              S
+            </div>
+            <div>
+              <div class="font-bold text-slate-800 text-xs tracking-widest">サイエンスアカデミーコース 5年（高2）</div>
+              <div class="text-[10px] text-slate-400">K. O さん (生物多様性探究)</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-xs leading-relaxed font-light tracking-wide">
+            「中学生の頃、身の回りの水質環境を調べ始めたのがきっかけでした。先生方が私の興味を後押ししてくださり、大学の研究所を使わせてもらえることになり、今では日本学生科学賞での成果を目指して本格的な分析を行っています。やる気次第でどこまでも行ける環境があります。」
+          </p>
+        </div>
+
+        <!-- 生徒2 -->
+        <div class="bg-white border border-slate-200 p-10 rounded-none shadow-sm reveal relative" style="transition-delay: 150ms;">
+          <div class="absolute top-0 right-0 p-4 text-[10px] text-slate-300 font-bold font-mono">SA.02</div>
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-10 h-10 bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-800 font-serif text-sm">
+              S
+            </div>
+            <div>
+              <div class="font-bold text-slate-800 text-xs tracking-widest">サイエンスアカデミーコース 4年（高1）</div>
+              <div class="text-[10px] text-zinc-400">M. T さん (AI・数理シミュレーション)</div>
+            </div>
+          </div>
+          <p class="text-slate-500 text-xs leading-relaxed font-light tracking-wide">
+            「SAコースでは中学生のうちから本格的にPythonでのプログラミングやデータ処理を教えてもらいました。ただゲームを作ったりするのではなく、『社会問題をシミュレーションで解決する』といった大きな目的があるから勉強も楽しく、大学でもAIを究めたいです。」
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせセクション -->
+  <section id="contact" class="py-32 bg-white border-t border-slate-200 relative overflow-hidden">
+    <div class="absolute inset-0 grid-bg opacity-50"></div>
+    
+    <div class="max-w-4xl mx-auto px-8 text-center relative z-10 space-y-10 reveal">
+      <span class="text-[9px] font-bold tracking-widest text-slate-400 uppercase block">Contact & Entry</span>
+      <h2 class="text-3xl sm:text-5xl font-light text-slate-900 tracking-widest leading-tight">
+        あなたの「知りたい」が、<br>
+        <span class="font-normal text-slate-800 border-b border-accent-gold/40 pb-2">ここから動きだす。</span>
+      </h2>
+      <p class="text-slate-500 max-w-xl mx-auto text-xs sm:text-sm leading-relaxed font-light tracking-wider">
+        学校説明会、入試相談、個別のサイエンススタジオ（理化学ラボ）見学を随時受け付けています。まずはパンフレット請求から、SAの扉を開けてください。
+      </p>
+      
+      <!-- 洗練されたゴールドとオフブラックのボタン -->
+      <div class="pt-6 flex flex-wrap justify-center gap-5">
+        <button onclick="handleInquiry()" class="px-10 py-5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-none text-[10px] tracking-widest transition-all flex items-center gap-3 shadow-md">
+          <i data-lucide="mail" class="w-4 h-4 text-accent-gold"></i> 資料請求・説明会予約
+        </button>
+        <button onclick="handleLabTour()" class="px-10 py-5 bg-white hover:bg-zinc-50 border border-slate-300 text-slate-800 font-bold rounded-none text-[10px] tracking-widest transition-all flex items-center gap-3">
+          個別見学（スタジオ見学）申込み
+        </button>
+      </div>
+
+      <!-- カスタム通知用モーダル -->
+      <div id="customModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/10 backdrop-blur-sm">
+        <div class="bg-white text-slate-900 rounded-none p-10 max-w-md w-full shadow-2xl relative text-left border border-zinc-200">
+          <div class="w-10 h-10 border border-accent-gold bg-slate-50 flex items-center justify-center text-slate-800 mb-6">
+            <i data-lucide="check-circle" class="w-5 h-5 text-accent-gold"></i>
+          </div>
+          <h4 class="text-sm font-bold mb-3 tracking-widest uppercase" id="modalTitle">送信完了しました</h4>
+          <p class="text-xs text-slate-500 leading-relaxed mb-8 font-light tracking-wide" id="modalMessage">
+            ありがとうございます。受付いたしました。（※このWebサイトはデザインデモです。実際のデータ送信は行われていません）
+          </p>
+          <p class="text-[10px] text-slate-400 font-light mt-1">昭和学院サイエンスアカデミーコース（デザインデモ）</p>
+          <button onclick="closeModal()" class="w-full py-4 bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-semibold tracking-widest transition-all">
+            閉じる
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- フッター -->
+  <footer class="bg-white text-slate-400 py-16 border-t border-slate-200 text-[11px]">
+    <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+      <div class="text-center md:text-left">
+        <span class="font-bold text-slate-800 text-xs tracking-widest block mb-2">SHOWA GAKUIN JUNIOR & SENIOR HIGH SCHOOL</span>
+        <span class="text-[10px] text-slate-400 font-light tracking-wider">〒272-0823 千葉県市川市東菅野2-17-1</span>
+      </div>
+      <div class="flex gap-8 font-light tracking-wider">
+        <a href="#" class="hover:text-slate-800 transition-colors">昭和学院 公式サイト</a>
+        <a href="#" class="hover:text-zinc-800 hover:text-slate-800 transition-colors">プライバシーポリシー</a>
+      </div>
+      <div class="font-light tracking-wider">
+        &copy; Showa Gakuin Junior & Senior High School. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 外部JavaScriptの読み込み (CodePenプレビュー用) -->
+  <script src="script.js" defer></script>
+</body>
+</html>
